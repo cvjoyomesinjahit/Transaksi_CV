@@ -69,7 +69,7 @@
           <button type="button" id="headerAddBtn" onclick="openActiveAddModal()"
             class="px-3 py-2 sm:px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold flex items-center gap-2 shadow-sm transition">
             <i class="fa-solid fa-plus"></i>
-            <span id="headerAddLabel" class="hidden sm:inline">Tambah Transaksi</span>
+            <span id="headerAddLabel" class="hidden sm:inline">Tambah Pemasukan</span>
           </button>
         </div>
       </div>
@@ -242,13 +242,7 @@
             <h2 class="text-base font-bold text-slate-900">Daftar Pengeluaran</h2>
             <p class="text-xs text-slate-500">Tersimpan di sheet <span class="font-semibold">PENGELUARAN</span></p>
           </div>
-          <div class="flex items-center gap-2">
-            <span id="expenseSummary" class="text-xs font-medium text-slate-500">0 data</span>
-            <button type="button" onclick="openExpenseModal()"
-              class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm">
-              <i class="fa-solid fa-plus"></i> Tambah Pengeluaran
-            </button>
-          </div>
+          <span id="expenseSummary" class="text-xs font-medium text-slate-500">0 data</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -773,7 +767,7 @@
     }
 
     function openModal() {
-      document.getElementById('modalTitle').textContent = 'Tambah Transaksi Baru';
+      document.getElementById('modalTitle').textContent = 'Tambah Pemasukan Baru';
       document.getElementById('transaksiForm').reset();
       document.getElementById('editRowId').value = '';
       document.getElementById('fTanggal').value = new Date().toISOString().split('T')[0];
@@ -973,7 +967,7 @@
           (isExp ? 'bg-rose-600 hover:bg-rose-700' : 'bg-blue-600 hover:bg-blue-700');
       }
       if (hdrLabel) {
-        hdrLabel.textContent = isExp ? 'Tambah Pengeluaran' : 'Tambah Transaksi';
+        hdrLabel.textContent = isExp ? 'Tambah Pengeluaran' : 'Tambah Pemasukan';
       }
       if (mobCircle) {
         mobCircle.className = 'w-8 h-8 rounded-full text-white flex items-center justify-center shadow-sm ' +
