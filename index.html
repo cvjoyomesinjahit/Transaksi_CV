@@ -66,10 +66,10 @@
             <i class="fa-solid fa-file-csv text-emerald-600"></i>
             <span class="hidden sm:inline">CSV</span>
           </button>
-          <button type="button" onclick="openModal()"
+          <button type="button" id="headerAddBtn" onclick="openActiveAddModal()"
             class="px-3 py-2 sm:px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold flex items-center gap-2 shadow-sm transition">
             <i class="fa-solid fa-plus"></i>
-            <span class="hidden sm:inline">Tambah Transaksi</span>
+            <span id="headerAddLabel" class="hidden sm:inline">Tambah Transaksi</span>
           </button>
         </div>
       </div>
@@ -303,8 +303,8 @@
         <i class="fa-solid fa-chart-pie text-base"></i>
         <span>Ringkasan</span>
       </button>
-      <button type="button" onclick="openModal()" class="flex flex-col items-center justify-center text-blue-600 font-semibold text-xs gap-0.5">
-        <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-sm">
+      <button type="button" onclick="openActiveAddModal()" class="flex flex-col items-center justify-center text-blue-600 font-semibold text-xs gap-0.5">
+        <div id="mobileAddCircle" class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-sm">
           <i class="fa-solid fa-plus text-sm"></i>
         </div>
       </button>
@@ -958,6 +958,29 @@
       }
     });
 
+    function openActiveAddModal() {
+      if (activeTab === 'pengeluaran') openExpenseModal();
+      else openModal();
+    }
+
+    function syncAddButtons() {
+      var isExp = activeTab === 'pengeluaran';
+      var hdrBtn = document.getElementById('headerAddBtn');
+      var hdrLabel = document.getElementById('headerAddLabel');
+      var mobCircle = document.getElementById('mobileAddCircle');
+      if (hdrBtn) {
+        hdrBtn.className = 'px-3 py-2 sm:px-4 rounded-lg text-white text-sm font-semibold flex items-center gap-2 shadow-sm transition ' +
+          (isExp ? 'bg-rose-600 hover:bg-rose-700' : 'bg-blue-600 hover:bg-blue-700');
+      }
+      if (hdrLabel) {
+        hdrLabel.textContent = isExp ? 'Tambah Pengeluaran' : 'Tambah Transaksi';
+      }
+      if (mobCircle) {
+        mobCircle.className = 'w-8 h-8 rounded-full text-white flex items-center justify-center shadow-sm ' +
+          (isExp ? 'bg-rose-600' : 'bg-blue-600');
+      }
+    }
+
     function switchTab(tab) {
       activeTab = tab;
       var isExp = tab === 'pengeluaran';
@@ -970,6 +993,7 @@
       document.getElementById('tabPengeluaran').className =
         'px-4 py-2 rounded-xl text-sm font-semibold transition ' +
         (isExp ? 'bg-rose-600 text-white' : 'text-slate-600 hover:bg-slate-100');
+      syncAddButtons();
     }
 
     function updateSaldoBersih() {
